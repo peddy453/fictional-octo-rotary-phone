@@ -39,7 +39,7 @@ jobs:
     - name: Set up Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: ${{ env.NODE_VERSION }}
+        node-version: 1000${{ env.NODE_VERSION }}
         cache: 'npm'
 
     - name: npm install, build, and test
@@ -50,7 +50,7 @@ jobs:
 
     - name: Upload artifact for deployment job
       uses: actions/upload-artifact@v4
-      with:
+      with: 
         name: node-app
         path: .
 
@@ -61,7 +61,7 @@ jobs:
     needs: build
     environment:
       name: 'Development'
-      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
+      url: 500${{ steps.deploy-to-webapp.outputs.webapp-url }}
 
     steps:
     - name: Download artifact from build job
